@@ -9,17 +9,25 @@ export const AREAS = {
 };
 
 export const VILLAGES = [
-  { code: 'LEH', name: 'Leh', area: 'LEH', lat: 34.1526, lon: 77.5771, network: '4G', asha: 'Dolma Angmo', phc: 'SNM Hospital, Leh', police: 'Leh police station', helipad: 'Leh airport' },
-  { code: 'CHG', name: 'Choglamsar', area: 'LEH', lat: 34.0985, lon: 77.5850, network: '4G', asha: 'Tsering Dolkar', phc: 'PHC Choglamsar', police: 'Choglamsar police post', helipad: 'Leh airport' },
-  { code: 'HMS', name: 'Hemis', area: 'LEH', lat: 33.9125, lon: 77.7031, network: '2G', asha: 'Padma Chorol', phc: 'PHC Karu', police: 'Karu police post', helipad: 'Karu' },
-  { code: 'LNG', name: 'Lingshed', area: 'LEH', lat: 34.1320, lon: 76.8150, network: 'none', asha: 'Yangchen Dolma', phc: 'Sub-centre Lingshed', police: 'Army post (HimSetu point)', helipad: 'Lingshed' },
-  { code: 'PTK', name: 'Photoksar', area: 'LEH', lat: 34.1810, lon: 76.6250, network: 'none', asha: 'Rigzin Lhamo', phc: 'Sub-centre Photoksar', police: 'Panchayat office (HimSetu point)', helipad: 'Photoksar' },
-  { code: 'DSK', name: 'Diskit', area: 'NUBRA', lat: 34.5417, lon: 77.5600, network: '4G', asha: 'Stanzin Dolma', phc: 'CHC Diskit', police: 'Diskit police station', helipad: 'Diskit' },
-  { code: 'HDR', name: 'Hunder', area: 'NUBRA', lat: 34.5833, lon: 77.4833, network: '2G', asha: 'Sonam Palmo', phc: 'CHC Diskit', police: 'Diskit police station', helipad: 'Diskit' },
-  { code: 'TRT', name: 'Turtuk', area: 'NUBRA', lat: 34.8461, lon: 76.8278, network: '2G', asha: 'Fatima Bano', phc: 'PHC Turtuk', police: 'Turtuk police post', helipad: 'Thoise' },
-  { code: 'KGL', name: 'Kargil', area: 'KARGIL', lat: 34.5539, lon: 76.1349, network: '4G', asha: 'Zainab Bano', phc: 'District Hospital Kargil', police: 'Kargil police station', helipad: 'Kargil airport' },
-  { code: 'DRS', name: 'Drass', area: 'KARGIL', lat: 34.4314, lon: 75.7570, network: '2G', asha: 'Rehana Bano', phc: 'PHC Drass', police: 'Drass police station', helipad: 'Drass' },
-  { code: 'PDM', name: 'Padum', area: 'ZANSKAR', lat: 33.4667, lon: 76.8833, network: '2G', asha: 'Tsewang Dolma', phc: 'CHC Padum', police: 'Padum police station', helipad: 'Padum' },
+  { code: 'LEH', name: 'Leh', area: 'LEH', lat: 34.1526, lon: 77.5771, network: '4G', asha: 'Dolma Angmo', phc: 'SNM Hospital, Leh', police: 'Leh police station', helipad: 'Leh airport', road: null },
+  { code: 'CHG', name: 'Choglamsar', area: 'LEH', lat: 34.0985, lon: 77.5850, network: '4G', asha: 'Tsering Dolkar', phc: 'PHC Choglamsar', police: 'Choglamsar police post', helipad: 'Leh airport', road: null },
+  { code: 'HMS', name: 'Hemis', area: 'LEH', lat: 33.9125, lon: 77.7031, network: '2G', asha: 'Padma Chorol', phc: 'PHC Karu', police: 'Karu police post', helipad: 'Karu', road: null },
+  { code: 'LNG', name: 'Lingshed', area: 'LEH', lat: 34.1320, lon: 76.8150, network: 'none', asha: 'Yangchen Dolma', phc: 'Sub-centre Lingshed', police: 'Army post (HimSetu point)', helipad: 'Lingshed', road: 'CHADAR' },
+  { code: 'PTK', name: 'Photoksar', area: 'LEH', lat: 34.1810, lon: 76.6250, network: 'none', asha: 'Rigzin Lhamo', phc: 'Sub-centre Photoksar', police: 'Panchayat office (HimSetu point)', helipad: 'Photoksar', road: 'CHADAR' },
+  { code: 'DSK', name: 'Diskit', area: 'NUBRA', lat: 34.5417, lon: 77.5600, network: '4G', asha: 'Stanzin Dolma', phc: 'CHC Diskit', police: 'Diskit police station', helipad: 'Diskit', road: 'KHARDUNGLA' },
+  { code: 'HDR', name: 'Hunder', area: 'NUBRA', lat: 34.5833, lon: 77.4833, network: '2G', asha: 'Sonam Palmo', phc: 'CHC Diskit', police: 'Diskit police station', helipad: 'Diskit', road: 'KHARDUNGLA' },
+  { code: 'TRT', name: 'Turtuk', area: 'NUBRA', lat: 34.8461, lon: 76.8278, network: '2G', asha: 'Fatima Bano', phc: 'PHC Turtuk', police: 'Turtuk police post', helipad: 'Thoise', road: 'KHARDUNGLA' },
+  { code: 'KGL', name: 'Kargil', area: 'KARGIL', lat: 34.5539, lon: 76.1349, network: '4G', asha: 'Zainab Bano', phc: 'District Hospital Kargil', police: 'Kargil police station', helipad: 'Kargil airport', road: null },
+  { code: 'DRS', name: 'Drass', area: 'KARGIL', lat: 34.4314, lon: 75.7570, network: '2G', asha: 'Rehana Bano', phc: 'PHC Drass', police: 'Drass police station', helipad: 'Drass', road: null },
+  { code: 'PDM', name: 'Padum', area: 'ZANSKAR', lat: 33.4667, lon: 76.8833, network: '2G', asha: 'Tsewang Dolma', phc: 'CHC Padum', police: 'Padum police station', helipad: 'Padum', road: 'PENSILA' },
+];
+
+// Army aviation bases that fly casualty evacuation in winter. Real airfields.
+// The flight time is a rough estimate: 10 min to start up, then about 130 km/h.
+export const ARMY_BASES = [
+  { code: 'LEH', name: 'Leh air base', lat: 34.1359, lon: 77.5465, hospital: 'SNM Hospital, Leh' },
+  { code: 'TOI', name: 'Thoise', lat: 34.6526, lon: 77.3751, hospital: 'SNM Hospital, Leh' },
+  { code: 'KGL', name: 'Kargil airfield', lat: 34.5243, lon: 76.1557, hospital: 'District Hospital Kargil' },
 ];
 
 export const ROADS = [
@@ -81,7 +89,7 @@ export const PHONES = {
 
 export const SEED_CASES = [
   { village: 'TRT', code: 'C', phone: '+919800000011', channel: 'sms', minsAgo: 34, status: 'assigned', assignee: 'PHC Turtuk team' },
-  { village: 'PDM', code: 'P', phone: '+919800000012', channel: 'missed call', minsAgo: 75, status: 'forwarded', assignee: 'Army liaison, Leh' },
+  { village: 'PDM', code: 'P', phone: '+919800000012', channel: 'missed call', minsAgo: 75, status: 'forwarded', assignee: 'Army desk, Leh' },
 ];
 
 export const SEED_OUTAGES = [
