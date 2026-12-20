@@ -80,9 +80,9 @@ export function makeRouter(ctx) {
       const key = headers['x-liaison-key'] || query.key;
       if (key !== liaisonKey) return json(403, { error: 'Liaison key needed.' });
       if (method === 'GET' && p === '/liaison') return json(200, { cases: await app.liaisonView() });
-      if (method === 'POST' && (m = p.match(/^\/liaison\/([A-Z0-9-]+)\/ack$/))) {
-        const r = await app.caseAction(m[1], 'liaison-ack', body);
-        return json(r.error ? 404 : 200, { ok: !r.error });
+      if (method === 'POST' && (m = p.match(/^\/liaison\/([A-Z0-9-]+)\/(ack|accept|airborne|picked|handed|weather)$/))) {
+        const r = await app.caseAction(m[1], m[2] === 'ack' ? 'accept' : m[2], body);
+        return json(r.error ? 400 : 200, r.error ? { error: r.error } : { ok: true });
       }
     }
 

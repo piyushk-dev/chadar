@@ -135,7 +135,7 @@ test('liaison sees only forwarded cases and limited fields', async () => {
   await app.caseAction(r.ref, 'forward');
   view = await app.liaisonView();
   assert.equal(view.length, 2);
-  assert.deepEqual(Object.keys(view[0]).sort(), ['contact', 'emergency', 'helipad', 'history', 'lat', 'lon', 'receivedAt', 'ref', 'village']);
+  assert.deepEqual(Object.keys(view[0]).sort(), ['asha', 'code', 'contact', 'done', 'emergency', 'history', 'lat', 'lon', 'plan', 'receivedAt', 'ref', 'step', 'village']);
 });
 
 test('military details are hidden and flagged', async () => {

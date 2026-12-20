@@ -1,7 +1,7 @@
 // Chadar core. Every channel (app, SMS, missed call) ends up here.
 import { parseSms, hasMilitaryInfo, SOS_CODES, HELP_TEXT, writtenToMs, findVillage } from './parse.mjs';
 import {
-  AREAS, VILLAGES, ROADS, FLIGHTS, VERIFIED, SHOPS, STOCK, PHONES, SEED_CASES, SEED_OUTAGES,
+  AREAS, VILLAGES, ROADS, ARMY_BASES, FLIGHTS, VERIFIED, SHOPS, STOCK, PHONES, SEED_CASES, SEED_OUTAGES,
   villageByCode, shopById, shopByPhone, H,
 } from './seed.mjs';
 
@@ -28,6 +28,30 @@ function km(a, b) {
   const x = Math.sin(dLat / 2) ** 2 + Math.cos((a.lat * Math.PI) / 180) * Math.cos((b.lat * Math.PI) / 180) * Math.sin(dLon / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(x));
 }
+
+// Army desk steps. Each one writes to the case and sends the family an SMS.
+const ARMY_STEPS = {
+  accept: {
+    log: (p) => `Accepted. Helicopter from ${p.base}, ${p.km} km, about ${p.eta} min.`,
+    sms: (p) => `The Army has your case. A helicopter from ${p.base} will land at ${p.helipad} helipad in about ${p.eta} min. Move the patient there only if it is safe.`,
+  },
+  airborne: {
+    log: (p) => `Helicopter airborne from ${p.base}.`,
+    sms: (p) => `The helicopter has left ${p.base}. Be at ${p.helipad} helipad. Keep the patient warm.`,
+  },
+  picked: {
+    log: (p) => `Patient on board. Flying to ${p.hospital}.`,
+    sms: (p) => `The patient is on the helicopter, going to ${p.hospital}.`,
+  },
+  handed: {
+    log: (p) => `Patient handed over at ${p.hospital}. Case closed.`,
+    sms: (p) => `The patient has reached ${p.hospital}. Case closed. Reply SOS if you need help again.`,
+  },
+  weather: {
+    log: () => 'Cannot fly now: weather. Will try again at first light. ASHA worker told.',
+    sms: (p, v) => `The helicopter cannot fly now because of the weather. The Army will try again at first light. ${v ? `ASHA worker ${v.asha} will stay in touch.` : ''}`.trim(),
+  },
+};
 
 export class Chadar {
   // ctx: { store, now?, ai?, notify? }
@@ -182,20 +206,28 @@ export class Chadar {
       await this.sms(c.phone, `HimSetu ${ref}: Help assigned. ${c.assignee} will call you on this number.`, 'update');
     } else if (action === 'forward') {
       c.status = 'forwarded';
-      c.assignee = 'Army liaison, Leh';
-      c.history.push({ at: now, what: 'Forwarded to Army liaison for evacuation.' });
-      await this.audit('control room', `forwarded ${ref} to Army liaison`);
+      c.assignee = 'Army desk, Leh';
+      c.history.push({ at: now, what: 'Forwarded to the Army desk for evacuation.' });
+      await this.audit('control room', `forwarded ${ref} to Army desk`);
       await this.sms(c.phone, `HimSetu ${ref}: Your case is sent for evacuation. Stay where you are if it is safe. Keep the phone on.`, 'update');
     } else if (action === 'close') {
       c.status = 'closed';
       c.history.push({ at: now, what: 'Closed. Phone number and details will be deleted in 7 days.' });
       c.ttl = Math.floor(now / 1000) + 7 * 86400;
       await this.sms(c.phone, `HimSetu ${ref}: Case closed. Reply SOS if you need help again.`, 'update');
-    } else if (action === 'liaison-ack') {
-      c.history.push({ at: now, what: `Army liaison: ${body.note || 'Acknowledged. Team on the way.'}` });
-      await this.audit('army liaison', `updated ${ref}`);
-      await this.sms(c.phone, `HimSetu ${ref}: Evacuation team is on the way.`, 'update');
-    } else {
+    } else if (ARMY_STEPS[action]) {
+      if (c.status !== 'forwarded') return { error: 'This case is not with the Army desk.' };
+      const plan = await this.armyPlan(c);
+      const step = ARMY_STEPS[action];
+      c.army = action;
+      c.history.push({ at: now, what: `Army desk: ${step.log(plan, v)}` });
+      if (action === 'handed') {
+        c.status = 'closed';
+        c.ttl = Math.floor(now / 1000) + 7 * 86400;
+      }
+      await this.audit('army desk', `${action} ${ref}`);
+      await this.sms(c.phone, `HimSetu ${ref}: ${step.sms(plan, v)}`, 'update');
+        } else {
       return { error: 'Unknown action.' };
     }
     await this.s.put(c);
@@ -207,17 +239,40 @@ export class Chadar {
     await this.s.put({ pk: 'AUDIT', sk: `${ts(at)}#${rid()}`, at, who, what });
   }
 
-  // The Army liaison sees only forwarded cases, and only these fields.
+  // Nearest Army aviation base, rough flight time, and the road to the village.
+  async armyPlan(c) {
+    const v = villageByCode(c.village);
+    if (!v) return null;
+    const base = ARMY_BASES.map((b) => ({ ...b, km: km(b, v) })).sort((a, b) => a.km - b.km)[0];
+    const road = v.road ? await this.s.get('ROAD', v.road) : null;
+    return {
+      base: base.name,
+      km: Math.round(base.km),
+      eta: Math.round(10 + (base.km / 130) * 60),
+      hospital: base.hospital,
+      helipad: v.helipad,
+      road: road ? { name: road.name, status: road.status } : { name: 'Road to the village', status: 'open' },
+    };
+  }
+
+  // The Army desk sees only forwarded cases, and only these fields.
+  // No soldier, unit or post data is stored, so none can be shown.
   async liaisonView() {
-    await this.audit('army liaison', 'opened liaison view');
-    const cases = await this.s.query('CASE');
-    return cases
-      .filter((c) => c.status === 'forwarded' || c.history.some((h) => h.what.startsWith('Forwarded')))
-      .filter((c) => c.status !== 'closed')
-      .map((c) => {
-        const v = villageByCode(c.village);
-        return { ref: c.ref, village: v ? v.name : 'Unknown', lat: v?.lat, lon: v?.lon, helipad: v?.helipad, emergency: SOS_CODES[c.code], contact: c.phone, receivedAt: c.receivedAt, history: c.history.filter((h) => h.what.startsWith('Army') || h.what.startsWith('Forwarded')) };
+    await this.audit('army desk', 'opened Army desk');
+    const now = this.now();
+    const cases = (await this.s.query('CASE'))
+      .filter((c) => c.history.some((h) => h.what.startsWith('Forwarded')))
+      .filter((c) => c.status === 'forwarded' || (c.status === 'closed' && c.army === 'handed' && now - c.history.at(-1).at < 6 * H));
+    const out = [];
+    for (const c of cases) {
+      const v = villageByCode(c.village);
+      out.push({
+        ref: c.ref, village: v ? v.name : 'Unknown', code: c.village, lat: v?.lat, lon: v?.lon, emergency: SOS_CODES[c.code], contact: c.phone,
+        asha: v?.asha, receivedAt: c.receivedAt, step: c.army || null, done: c.status === 'closed', plan: await this.armyPlan(c),
+        history: c.history.filter((h) => h.what.startsWith('Army') || h.what.startsWith('Forwarded')),
       });
+    }
+    return out.sort((a, b) => Number(a.done) - Number(b.done) || b.receivedAt - a.receivedAt);
   }
 
   // ---------- stock ----------
@@ -395,7 +450,7 @@ export class Chadar {
       await this.s.put({
         pk: 'CASE', sk: `CH-${n}`, ref: `CH-${n}`, phone: c.phone, village: c.village, code: c.code, channels: [c.channel], reqIds: [],
         writtenAt: at, receivedAt: at, late: false, status: c.status, assignee: c.assignee, summary: null, text: null,
-        history: [{ at, what: `SOS received by ${c.channel}.` }, ...(c.status === 'forwarded' ? [{ at: at + 9 * 60e3, what: 'Forwarded to Army liaison for evacuation.' }] : [{ at: at + 6 * 60e3, what: `Assigned to ${c.assignee}.` }])],
+        history: [{ at, what: `SOS received by ${c.channel}.` }, ...(c.status === 'forwarded' ? [{ at: at + 9 * 60e3, what: 'Forwarded to the Army desk for evacuation.' }] : [{ at: at + 6 * 60e3, what: `Assigned to ${c.assignee}.` }])],
       });
     }
     for (const o of SEED_OUTAGES) {
