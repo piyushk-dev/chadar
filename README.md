@@ -157,8 +157,10 @@ scripts/deploy_web.sh    Build and upload the web app to Amplify
 
 ## Team
 
-- [Piyush Kumar](https://github.com/piyushk-dev): backend, web app, AWS, demo video
-- [Utkarsh Srivastava](https://github.com/Utkarsh-Srivastava29): HimSetu name, tricolour theme, Army angle
+- [Utkarsh Srivastava](https://github.com/Utkarsh-Srivastava29) (team lead)
+- [Piyush Kumar](https://github.com/piyushk-dev)
+- [Lakshya Agarwal](https://github.com/Lakshya0000)
+- [Amritanshu Priyadarshi](https://github.com/Amritanshu05)
 
 ## AI tools used
 
