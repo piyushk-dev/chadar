@@ -1,13 +1,13 @@
-// Free-text SMS to a Chadar command, with Amazon Bedrock (Nova 2 Lite).
+// Free-text SMS to a HimSetu command, with Amazon Bedrock (Nova 2 Lite).
 // The model only rewrites the message into the keyword format. The keyword
 // parser then checks the result, so the model cannot invent a new action.
 import { VILLAGES, AREAS, ROADS } from './seed.mjs';
 
 const MODELS = (process.env.BEDROCK_MODELS || 'global.amazon.nova-2-lite-v1:0,apac.amazon.nova-lite-v1:0').split(',');
 
-const SYSTEM = `You read SMS messages sent to Chadar, a winter help line in Ladakh, India.
+const SYSTEM = `You read SMS messages sent to HimSetu, a winter help line in Ladakh, India, run with Army support for local people and soldiers' families.
 Messages can be in English, Hindi, Hinglish (Hindi in English letters), Ladakhi or Urdu.
-Rewrite the message as ONE Chadar command. Reply with JSON only:
+Rewrite the message as ONE HimSetu command. Reply with JSON only:
 {"command": "<command or NONE>", "military": true|false, "language": "<language name>", "summary": "<max 12 words in English>"}
 
 Commands:

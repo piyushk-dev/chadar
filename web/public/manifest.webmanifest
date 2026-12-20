@@ -1,9 +1,9 @@
 {
-  "name": "Chadar",
-  "short_name": "Chadar",
+  "name": "HimSetu",
+  "short_name": "HimSetu",
   "start_url": "/#/app",
   "display": "standalone",
-  "background_color": "#F3F6F8",
-  "theme_color": "#1F4FA3",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FF9933",
   "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }

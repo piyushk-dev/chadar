@@ -41,7 +41,7 @@ export default function FeaturePhone({ phone, label = 'Feature phone' }) {
   }
 
   async function missedCall() {
-    setThread((th) => [...th, { me: true, text: 'Missed call to Chadar SOS line', at: Date.now() }]);
+    setThread((th) => [...th, { me: true, text: 'Missed call to HimSetu SOS line', at: Date.now() }]);
     try { await api('/missed-call', { method: 'POST', body: { from: phone } }); } catch { /* ignore */ }
   }
 
@@ -51,12 +51,12 @@ export default function FeaturePhone({ phone, label = 'Feature phone' }) {
         <div className="speaker" />
         <div className="brandline">2G</div>
         <div className="lcd">
-          <div className="lhead"><span>Chadar</span><span>{clock(Date.now())}</span></div>
+          <div className="lhead"><span>HimSetu</span><span>{clock(Date.now())}</span></div>
           <div className="lbody" ref={body} aria-live="polite">
             {thread.length === 0 && <div className="lmsg"><small>Inbox</small>Type a keyword below. Try ROAD ZOJILA.</div>}
             {thread.map((m, i) => (
               <div key={i} className={`lmsg ${m.me ? 'me' : ''}`}>
-                <small>{m.me ? 'Sent' : 'Chadar'} {clock(m.at)}</small>{m.text}
+                <small>{m.me ? 'Sent' : 'HimSetu'} {clock(m.at)}</small>{m.text}
               </div>
             ))}
           </div>

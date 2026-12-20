@@ -94,7 +94,7 @@ test('missed call from a known phone uses its village', async () => {
 test('stock lookup puts places with stock first and marks old entries', async () => {
   const { app } = await fresh();
   const r = await app.handleMessage({ from: '+915', text: 'LPG NUBRA', channel: 'sms' });
-  assert.match(r.reply, /^Chadar LPG near Nubra: Hunder ration shop: 14 in stock/);
+  assert.match(r.reply, /^HimSetu LPG near Nubra: Hunder ration shop: 14 in stock/);
   const z = await app.handleMessage({ from: '+915', text: 'LPG ZANSKAR', channel: 'sms' });
   assert.match(z.reply, /call to confirm/);
 });

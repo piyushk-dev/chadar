@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
-Description: Chadar - winter lifeline for Ladakh. API, data, alerts, maps and web hosting in ap-south-1 (Mumbai).
+Description: HimSetu - Army and people winter lifeline for Ladakh. API, data, alerts, maps and web hosting in ap-south-1 (Mumbai).
 
 Parameters:
   LiaisonKey:
@@ -35,7 +35,7 @@ Resources:
   DutyTopic:
     Type: AWS::SNS::Topic
     Properties:
-      DisplayName: Chadar duty officers
+      DisplayName: HimSetu duty officers
 
   Api:
     Type: AWS::Serverless::HttpApi
@@ -93,7 +93,7 @@ Resources:
     Type: AWS::Location::APIKey
     Properties:
       KeyName: chadar-maps
-      Description: Map tiles for the Chadar web app
+      Description: Map tiles for the HimSetu web app
       NoExpiry: true
       Restrictions:
         AllowActions: ['geo-maps:*']

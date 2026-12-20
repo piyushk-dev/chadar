@@ -1,7 +1,7 @@
 function Box({ x, y, w = 190, h = 56, title, sub, aws }) {
   return (
     <g>
-      <rect x={x} y={y} width={w} height={h} rx="8" fill={aws ? '#eaf1f5' : '#fff'} stroke={aws ? '#1f4fa3' : '#c9d6df'} strokeWidth="1.5" />
+      <rect x={x} y={y} width={w} height={h} rx="8" fill={aws ? '#eaf1f5' : '#fff'} stroke={aws ? '#0b2a6f' : '#c9d6df'} strokeWidth="1.5" />
       <text x={x + 12} y={y + 23} fontSize="15" fontWeight="700" fill="#16202b">{title}</text>
       {sub && <text x={x + 12} y={y + 42} fontSize="12.5" fill="#4a5a6a">{sub}</text>}
     </g>
@@ -12,7 +12,7 @@ const A = ({ d }) => <path d={d} fill="none" stroke="#4a5a6a" strokeWidth="1.6" 
 export default function How() {
   return (
     <main className="page">
-      <h1>How Chadar works</h1>
+      <h1>How HimSetu works</h1>
       <p>Every channel sends the same short command, such as SOS B HMS or LPG NUBRA. One backend on AWS handles them all, so an SOS follows the same steps whether it came from the app, an SMS or a missed call.</p>
 
       <h2>Architecture</h2>
@@ -20,7 +20,7 @@ export default function How() {
         <defs>
           <marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5a6a" /></marker>
         </defs>
-        <Box x={20} y={40} title="Chadar app" sub="4G, 2G text-only, queue" />
+        <Box x={20} y={40} title="HimSetu app" sub="4G, 2G text-only, queue" />
         <Box x={20} y={130} title="SMS gateway" sub="Exotel, MSG91 or Twilio" />
         <Box x={20} y={220} title="Missed call" sub="Logs an SOS, free to user" />
         <Box x={300} y={130} w={170} title="API Gateway" sub="HTTP API" aws />
@@ -48,7 +48,7 @@ export default function How() {
       <h2>Network tiers</h2>
       <p>The app checks the network before each send and uses the best tier that works. No feature needs mobile data.</p>
       <table className="grid">
-        <thead><tr><th>Phone has</th><th>What Chadar does</th><th>Size</th></tr></thead>
+        <thead><tr><th>Phone has</th><th>What HimSetu does</th><th>Size</th></tr></thead>
         <tbody>
           <tr><td>4G or Wi-Fi</td><td>Full app, live map</td><td>Normal</td></tr>
           <tr><td>2G</td><td>Text-only mode, compact requests, retries</td><td>Under 2 KB</td></tr>
@@ -81,7 +81,7 @@ export default function How() {
           <tr><td>Same SOS by app and by SMS</td><td>Merged by request ID, or by phone number within 30 minutes.</td></tr>
           <tr><td>SMS delayed by hours</td><td>The SMS carries the time it was written. The dashboard shows both times and marks late messages.</td></tr>
           <tr><td>Soldiers and army details</td><td>No GPS, no unit, rank or post fields. Messages that mention units or movements are hidden and flagged for an official. Road status shows only open, closed or one-way.</td></tr>
-          <tr><td>Army liaison</td><td>Sees only cases forwarded for evacuation. Each view is written to an audit log.</td></tr>
+          <tr><td>Army desk</td><td>Sees only cases forwarded for rescue or evacuation. Each view is written to an audit log.</td></tr>
           <tr><td>Health data</td><td>Only the emergency type code is stored. Closed cases are deleted after 7 days by DynamoDB TTL (DPDP Act 2023).</td></tr>
           <tr><td>Fake road status</td><td>Only verified numbers (control room, BRO, police) can change it.</td></tr>
         </tbody>

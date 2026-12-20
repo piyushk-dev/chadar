@@ -74,7 +74,7 @@ export class Chadar {
       await this.s.put({ pk: 'FLAG', sk: `${ts(now)}#${rid()}`, at: now, phone: from, text, channel, reason: 'Mentions military details' });
       // An SOS still goes through, without the free text.
       if (p.intent !== 'sos') {
-        const reply = 'Chadar: Message received. An official will read it. Do not send army unit or movement details by SMS.';
+        const reply = 'HimSetu: Message received. An official will read it. Do not send army unit or movement details by SMS.';
         await this.log({ channel, from, text: '[hidden: military details]', intent: 'flagged', reply });
         await this.sms(from, reply);
         return { intent: 'flagged', reply };
@@ -95,10 +95,10 @@ export class Chadar {
       case 'sub': res = await this.sub(from, p.area); break;
       case 'unsub': res = await this.unsub(from); break;
       case 'wrong': res = await this.wrong(from); break;
-      case 'trip': res = { reply: 'Chadar: Thank you. This helps us count trips saved.' }; break;
+      case 'trip': res = { reply: 'HimSetu: Thank you. This helps us count trips saved.' }; break;
       case 'help': res = { reply: HELP_TEXT }; break;
-      case 'bad': res = { reply: `Chadar: Format not clear. Example: ${p.hint}` }; break;
-      default: res = { reply: `Chadar: We could not read that. ${HELP_TEXT}` };
+      case 'bad': res = { reply: `HimSetu: Format not clear. Example: ${p.hint}` }; break;
+      default: res = { reply: `HimSetu: We could not read that. ${HELP_TEXT}` };
     }
 
     const out = { intent: p.intent, ...res };
@@ -129,7 +129,7 @@ export class Chadar {
           c.history.push({ at: now, what: `Same SOS also arrived by ${channel}. Merged.` });
           await this.s.put(c);
         }
-        return { ref: seen.ref, duplicate: true, reply: `Chadar: SOS already received. Ref ${seen.ref}.` };
+        return { ref: seen.ref, duplicate: true, reply: `HimSetu: SOS already received. Ref ${seen.ref}.` };
       }
     }
 
@@ -144,7 +144,7 @@ export class Chadar {
       recent.history.push({ at: now, what: `Another SOS from the same phone by ${channel}. Merged.` });
       await this.s.put(recent);
       if (reqId) await this.s.putIfAbsent({ pk: 'REQ', sk: reqId, ref: recent.ref, ttl: Math.floor(now / 1000) + 86400 });
-      return { ref: recent.ref, merged: true, reply: `Chadar: SOS already received. Ref ${recent.ref}. Help is being arranged.` };
+      return { ref: recent.ref, merged: true, reply: `HimSetu: SOS already received. Ref ${recent.ref}. Help is being arranged.` };
     }
 
     const n = await this.s.incr('COUNTER', 'case', 1040);
@@ -163,11 +163,11 @@ export class Chadar {
     };
     await this.s.put(c);
     await this.notify({
-      subject: `Chadar SOS ${ref}`,
+      subject: `HimSetu SOS ${ref}`,
       message: `SOS ${ref}: ${SOS_CODES[c.code]} at ${v ? v.name : 'unknown village'}. Phone ${from}. Channel ${channel}.`,
     });
     const where = v ? `Village ${v.name}.` : 'Reply with your village code, for example HMS.';
-    return { ref, late, reply: `Chadar: SOS received. Ref ${ref}. ${SOS_CODES[c.code]}. ${where} Control room has it. Keep your phone on.` };
+    return { ref, late, reply: `HimSetu: SOS received. Ref ${ref}. ${SOS_CODES[c.code]}. ${where} Control room has it. Keep your phone on.` };
   }
 
   async caseAction(ref, action, body = {}) {
@@ -179,22 +179,22 @@ export class Chadar {
       c.status = 'assigned';
       c.assignee = body.assignee || (v ? v.phc : 'District team');
       c.history.push({ at: now, what: `Assigned to ${c.assignee}.` });
-      await this.sms(c.phone, `Chadar ${ref}: Help assigned. ${c.assignee} will call you on this number.`, 'update');
+      await this.sms(c.phone, `HimSetu ${ref}: Help assigned. ${c.assignee} will call you on this number.`, 'update');
     } else if (action === 'forward') {
       c.status = 'forwarded';
       c.assignee = 'Army liaison, Leh';
       c.history.push({ at: now, what: 'Forwarded to Army liaison for evacuation.' });
       await this.audit('control room', `forwarded ${ref} to Army liaison`);
-      await this.sms(c.phone, `Chadar ${ref}: Your case is sent for evacuation. Stay where you are if it is safe. Keep the phone on.`, 'update');
+      await this.sms(c.phone, `HimSetu ${ref}: Your case is sent for evacuation. Stay where you are if it is safe. Keep the phone on.`, 'update');
     } else if (action === 'close') {
       c.status = 'closed';
       c.history.push({ at: now, what: 'Closed. Phone number and details will be deleted in 7 days.' });
       c.ttl = Math.floor(now / 1000) + 7 * 86400;
-      await this.sms(c.phone, `Chadar ${ref}: Case closed. Reply SOS if you need help again.`, 'update');
+      await this.sms(c.phone, `HimSetu ${ref}: Case closed. Reply SOS if you need help again.`, 'update');
     } else if (action === 'liaison-ack') {
       c.history.push({ at: now, what: `Army liaison: ${body.note || 'Acknowledged. Team on the way.'}` });
       await this.audit('army liaison', `updated ${ref}`);
-      await this.sms(c.phone, `Chadar ${ref}: Evacuation team is on the way.`, 'update');
+      await this.sms(c.phone, `HimSetu ${ref}: Evacuation team is on the way.`, 'update');
     } else {
       return { error: 'Unknown action.' };
     }
@@ -226,8 +226,8 @@ export class Chadar {
     const rows = (await this.s.query('STOCK')).filter((r) => r.item === item);
     if (!area) {
       const named = { LPG: 'LPG', MED: 'MED', KEROSENE: 'KEROSENE' }[item];
-      if (place) return { reply: `Chadar: Place "${place}" not known. Try ${named} LEH, ${named} NUBRA, ${named} KARGIL or ${named} ZANSKAR.` };
-      return { reply: `Chadar: Add your area. Example: ${named} NUBRA` };
+      if (place) return { reply: `HimSetu: Place "${place}" not known. Try ${named} LEH, ${named} NUBRA, ${named} KARGIL or ${named} ZANSKAR.` };
+      return { reply: `HimSetu: Add your area. Example: ${named} NUBRA` };
     }
     const centre = AREAS[area];
     const ranked = rows
@@ -246,31 +246,31 @@ export class Chadar {
       return `${r.shopName}: ${have} (${age})`;
     });
     return {
-      reply: `Chadar ${label} near ${centre.name}: ${lines.join('; ')}. Reply WRONG if this is not right.`,
+      reply: `HimSetu ${label} near ${centre.name}: ${lines.join('; ')}. Reply WRONG if this is not right.`,
       results: ranked.map((r) => ({ shop: r.shopName, village: r.village.name, lat: r.village.lat, lon: r.village.lon, qty: r.qty, next: r.next, note: r.note, updatedAt: r.updatedAt, stale: r.stale, km: Math.round(r.dist) })),
     };
   }
 
   async stockPost(from, item, qty, next) {
     const shop = shopByPhone(from);
-    if (!shop) return { reply: 'Chadar: This number is not registered as a shop. Ask the district office to add it.' };
+    if (!shop) return { reply: 'HimSetu: This number is not registered as a shop. Ask the district office to add it.' };
     const now = this.now();
     const key = `${item}#${shop.id}`;
     const cur = (await this.s.get('STOCK', key)) || { pk: 'STOCK', sk: key, item, shop: shop.id, flags: 0 };
     Object.assign(cur, { qty, next: next || cur.next || '', updatedAt: now, flags: 0 });
     await this.s.put(cur);
-    return { reply: `Chadar: Saved. ${item} ${qty} at ${shop.name}.${next ? ` Next refill ${next}.` : ''} Thank you.` };
+    return { reply: `HimSetu: Saved. ${item} ${qty} at ${shop.name}.${next ? ` Next refill ${next}.` : ''} Thank you.` };
   }
 
   async wrong(from) {
     const last = await this.s.get('LAST', from);
-    if (!last || !last.shops?.length) return { reply: 'Chadar: Send a stock search first, then WRONG if it was not right.' };
+    if (!last || !last.shops?.length) return { reply: 'HimSetu: Send a stock search first, then WRONG if it was not right.' };
     const row = await this.s.get('STOCK', last.shops[0]);
-    if (!row) return { reply: 'Chadar: Thank you. Noted.' };
+    if (!row) return { reply: 'HimSetu: Thank you. Noted.' };
     row.flags = (row.flags || 0) + 1;
     await this.s.put(row);
     const shop = shopById(row.shop);
-    return { reply: `Chadar: Thank you. We marked ${shop.name} for a check.${row.flags >= 3 ? ' An official will call the shop.' : ''}` };
+    return { reply: `HimSetu: Thank you. We marked ${shop.name} for a check.${row.flags >= 3 ? ' An official will call the shop.' : ''}` };
   }
 
   // ---------- roads and flights ----------
@@ -279,32 +279,32 @@ export class Chadar {
     const roads = await this.s.query('ROAD');
     const word = { open: 'OPEN', closed: 'CLOSED', oneway: 'ONE-WAY' };
     if (!key) {
-      if (asked) return { reply: `Chadar: Road "${asked}" not known. Try ROAD ZOJILA, ROAD KHARDUNGLA, ROAD CHADAR.` };
-      return { reply: `Chadar roads: ${roads.map((r) => `${r.key} ${word[r.status]}`).join(', ')}.` };
+      if (asked) return { reply: `HimSetu: Road "${asked}" not known. Try ROAD ZOJILA, ROAD KHARDUNGLA, ROAD CHADAR.` };
+      return { reply: `HimSetu roads: ${roads.map((r) => `${r.key} ${word[r.status]}`).join(', ')}.` };
     }
     const r = roads.find((x) => x.key === key);
-    return { reply: `Chadar: ${r.name} is ${word[r.status]}. ${r.note} (${r.by}, ${ago(r.updatedAt, now)})`, road: r };
+    return { reply: `HimSetu: ${r.name} is ${word[r.status]}. ${r.note} (${r.by}, ${ago(r.updatedAt, now)})`, road: r };
   }
 
   async roadSet(from, key, status, note) {
     const by = VERIFIED[from];
-    if (!by) return { reply: 'Chadar: Only verified officials can change road status.' };
+    if (!by) return { reply: 'HimSetu: Only verified officials can change road status.' };
     const r = await this.s.get('ROAD', key);
     Object.assign(r, { status, note: note || '', by, updatedAt: this.now() });
     await this.s.put(r);
-    return { reply: `Chadar: ${r.name} set to ${status}.` };
+    return { reply: `HimSetu: ${r.name} set to ${status}.` };
   }
 
   async flight() {
     const now = this.now();
     const fl = await this.s.query('FLIGHT');
-    return { reply: `Chadar flights: ${fl.map((f) => `${f.name} ${f.status}`).join('; ')}. (${ago(Math.max(...fl.map((f) => f.updatedAt)), now)})` };
+    return { reply: `HimSetu flights: ${fl.map((f) => `${f.name} ${f.status}`).join('; ')}. (${ago(Math.max(...fl.map((f) => f.updatedAt)), now)})` };
   }
 
   // ---------- outages ----------
   async outage(from, kind, village, channel) {
     if (!village && PHONES[from]) village = PHONES[from].village;
-    if (!village) return { reply: `Chadar: Add your village code. Example: ${kind} DSK` };
+    if (!village) return { reply: `HimSetu: Add your village code. Example: ${kind} DSK` };
     const now = this.now();
     const key = `${kind}#${village}`;
     const inc = (await this.s.get('INC', key)) || { pk: 'INC', sk: key, kind, village, phones: [], reports: 0, first: now, status: 'open' };
@@ -316,7 +316,7 @@ export class Chadar {
     await this.s.put(inc);
     const v = villageByCode(village);
     const what = kind === 'POWER' ? 'Power cut' : 'Water problem';
-    return { reply: `Chadar: ${what} in ${v.name} noted. ${inc.phones.length} households have reported it. The department can see it now.` };
+    return { reply: `HimSetu: ${what} in ${v.name} noted. ${inc.phones.length} households have reported it. The department can see it now.` };
   }
 
   async incidentAction(key, action) {
@@ -326,7 +326,7 @@ export class Chadar {
       inc.status = 'fixed';
       inc.fixedAt = this.now();
       const v = villageByCode(inc.village);
-      for (const p of inc.phones) await this.sms(p, `Chadar: ${inc.kind === 'POWER' ? 'Power' : 'Water'} in ${v.name} is marked fixed. Reply ${inc.kind} ${inc.village} if it is not.`, 'update');
+      for (const p of inc.phones) await this.sms(p, `HimSetu: ${inc.kind === 'POWER' ? 'Power' : 'Water'} in ${v.name} is marked fixed. Reply ${inc.kind} ${inc.village} if it is not.`, 'update');
     }
     await this.s.put(inc);
     return { incident: inc };
@@ -335,23 +335,23 @@ export class Chadar {
   // ---------- alerts ----------
   async sub(from, area) {
     await this.s.put({ pk: 'SUB', sk: `${area}#${from}`, area, phone: from, at: this.now() });
-    return { reply: `Chadar: You will get alerts for ${AREAS[area].name}. Send UNSUB to stop.` };
+    return { reply: `HimSetu: You will get alerts for ${AREAS[area].name}. Send UNSUB to stop.` };
   }
 
   async unsub(from) {
     const subs = (await this.s.query('SUB')).filter((s) => s.phone === from);
     for (const s of subs) await this.s.del('SUB', s.sk);
-    return { reply: 'Chadar: Alerts stopped.' };
+    return { reply: 'HimSetu: Alerts stopped.' };
   }
 
   async alert(area, text) {
     const now = this.now();
     const subs = (await this.s.query('SUB')).filter((s) => area === 'ALL' || s.area === area);
     const phones = [...new Set(subs.map((s) => s.phone))];
-    const body = `Chadar alert ${area === 'ALL' ? 'Ladakh' : AREAS[area].name}: ${text}`;
+    const body = `HimSetu alert ${area === 'ALL' ? 'Ladakh' : AREAS[area].name}: ${text}`;
     for (const p of phones) await this.sms(p, body, 'alert');
     await this.s.put({ pk: 'ALERT', sk: `${ts(now)}#${rid()}`, at: now, area, text, sent: phones.length });
-    await this.notify({ subject: `Chadar alert ${area}`, message: body });
+    await this.notify({ subject: `HimSetu alert ${area}`, message: body });
     return { sent: phones.length };
   }
 

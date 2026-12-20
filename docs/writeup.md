@@ -1,4 +1,4 @@
-# Chadar: submission writeup
+# HimSetu: submission writeup
 
 ## The problem
 
@@ -8,7 +8,7 @@ No one place tells a villager what is open, what is in stock, or how to get help
 
 ## What we built
 
-Chadar is a winter lifeline that keeps working as the network gets worse. Every feature works over plain SMS. The app only adds a richer view.
+HimSetu is a winter lifeline for Ladakh that brings the Army and the people together, and keeps working as the network gets worse. The Army desk gets the cases that need a rescue team or a helicopter, so the soldiers posted in Ladakh can help the local people through the winter. Every feature works over plain SMS. The app only adds a richer view.
 
 - **SOS** by app, SMS or missed call. The control room sees it on a map within seconds. The sender gets a reference number by SMS, and another SMS when help is assigned or the case is sent to the Army for evacuation.
 - **Stock:** shops post LPG, kerosene and medicine stock by SMS. Villagers text `LPG NUBRA` and get the nearest places with stock and the age of each entry.
@@ -19,7 +19,7 @@ Chadar is a winter lifeline that keeps working as the network gets worse. Every 
 
 The app steps down by itself: 4G, then 2G text-only mode, then one SMS, then a queue on the phone. Each request has an ID made on the phone, so retries and copies by other channels never create a second SOS.
 
-Soldiers use Chadar for road and flight status and their families use it for alerts. The Army is also a responder: the control room can forward a case to an Army liaison, who sees only that case. Chadar collects no GPS, has no unit or rank fields, and hides messages that mention units or movements.
+Soldiers use HimSetu for road and flight status and their families use it for alerts. The Army is also a responder: the control room can forward a case to an Army liaison, who sees only that case. HimSetu collects no GPS, has no unit or rank fields, and hides messages that mention units or movements.
 
 ## Where AWS fits
 
@@ -27,7 +27,7 @@ Everything runs in ap-south-1 (Mumbai), so data stays in India.
 
 - **API Gateway + Lambda (Node.js 22):** one handler for the app, the SMS webhook and the missed-call webhook. It parses commands, dedupes by request ID, merges cases and writes SMS replies.
 - **DynamoDB:** cases, stock, roads, outages, subscriptions and the SMS outbox. TTL deletes closed cases after 7 days, in line with the DPDP Act 2023.
-- **Amazon Bedrock (Nova 2 Lite):** turns free-text SMS into a Chadar command in under a second, and flags military details. The keyword parser checks the model's output, so the model cannot start an action on its own.
+- **Amazon Bedrock (Nova 2 Lite):** turns free-text SMS into a HimSetu command in under a second, and flags military details. The keyword parser checks the model's output, so the model cannot start an action on its own.
 - **Amazon SNS:** copies every SOS and alert to duty officers, so an SOS still reaches them if the control room's internet is down.
 - **Amazon Location Service:** satellite map of Ladakh for the control room, with India's political view.
 - **AWS Amplify Hosting:** the web app and dashboard.

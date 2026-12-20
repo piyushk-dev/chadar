@@ -156,4 +156,4 @@ export function writtenToMs(hhmm, receivedMs) {
 }
 
 export const HELP_TEXT =
-  'Chadar: SOS B HMS (B breathing, P pregnancy, I injury, C cold) | LPG NUBRA | MED LEH | ROAD ZOJILA | FLIGHT LEH | POWER DSK | WATER DSK | SUB NUBRA';
+  'HimSetu: SOS B HMS (B breathing, P pregnancy, I injury, C cold) | LPG NUBRA | MED LEH | ROAD ZOJILA | FLIGHT LEH | POWER DSK | WATER DSK | SUB NUBRA';

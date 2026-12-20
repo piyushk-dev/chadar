@@ -51,7 +51,7 @@ export default function PhoneApp({ tier, phone, solo = false, onTier }) {
         const r = await api(`/outbox?phone=${encodeURIComponent(phone)}&since=${since.current}`);
         if (!stop && r.messages.length) {
           since.current = r.messages.at(-1).at;
-          setInbox((m) => [...m, ...r.messages.map((x) => ({ ...x, from: 'Chadar' }))]);
+          setInbox((m) => [...m, ...r.messages.map((x) => ({ ...x, from: 'HimSetu' }))]);
           setUnread((u) => u + r.messages.length);
           const upd = r.messages.find((x) => x.kind === 'update' || x.kind === 'alert');
           if (upd) say(upd.text);
@@ -122,7 +122,7 @@ export default function PhoneApp({ tier, phone, solo = false, onTier }) {
 
   async function report(kind) {
     const { r } = await go(`${kind} ${village}`, 'report');
-    if (r.reply) say(r.reply.replace(/^Chadar: /, ''));
+    if (r.reply) say(r.reply.replace(/^HimSetu: /, ''));
   }
 
   async function findStock(it = item, ar = area) {
@@ -283,7 +283,7 @@ export default function PhoneApp({ tier, phone, solo = false, onTier }) {
 
           {tab === 'sms' && (
             <>
-              <div className="sec-title" style={{ marginTop: 0 }}>Messages from Chadar</div>
+              <div className="sec-title" style={{ marginTop: 0 }}>Messages from HimSetu</div>
               <div className="sms-thread">
                 {inbox.length === 0 && <p className="note">Replies, case updates and area alerts appear here. They come by SMS, so they reach you without data.</p>}
                 {inbox.map((m, i) => (
@@ -304,9 +304,9 @@ export default function PhoneApp({ tier, phone, solo = false, onTier }) {
               <dl className="dir">
                 <dt>ASHA worker</dt><dd>{v?.asha}</dd>
                 <dt>Health centre</dt><dd>{v?.phc}</dd>
-                <dt>Police or Chadar point</dt><dd>{v?.police}</dd>
+                <dt>Police or HimSetu point</dt><dd>{v?.police}</dd>
                 <dt>Nearest helipad</dt><dd>{v?.helipad}</dd>
-                <dt>Mobile network in the village</dt><dd>{v?.network === 'none' ? 'No signal. Use the Chadar point.' : v?.network}</dd>
+                <dt>Mobile network in the village</dt><dd>{v?.network === 'none' ? 'No signal. Use the HimSetu point.' : v?.network}</dd>
               </dl>
               <p className="note">Saved on this phone. Works with no signal. Names are sample data.</p>
             </>

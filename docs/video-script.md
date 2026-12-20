@@ -1,15 +1,16 @@
-# Video script (under 3 minutes)
+# Video script (HimSetu, 2:00)
 
-The published video (2:25) was recorded from the live site with Playwright and narrated with Gemini TTS. The table below is the plan it follows.
+Recorded from the local build with Playwright (Chrome screencast). English voiceover made with Kokoro TTS (voice am_michael); the captions show the same words. No music. Intro and outro are HTML animations captured frame by frame.
 
-| Time | Screen | Voice |
+| Time | Screen | Caption |
 |---|---|---|
-| 0:00 to 0:20 | Home page, hero | In winter, Ladakh's roads close, power fails and mobile data drops. A family in Hemis may need gas, medicine or a helicopter, with only 2G or no signal. Chadar is a winter lifeline that works on any phone, on any network. |
-| 0:20 to 0:40 | Android app on 4G: Stock tab, LPG, Nubra | On 4G, the app works like any app. Here is LPG near Nubra, nearest first, with the age of each entry. Old entries say "call to confirm". |
-| 0:40 to 1:05 | Network switch to "SMS only". Press SOS, Breathing, Send. Show the SMS line and the case on the map. | Now the phone loses data. I press SOS. The app sends it as one SMS, 23 characters, with a request ID and the time it was written. The control room sees it on the map within seconds, with a reference number. |
-| 1:05 to 1:25 | Control room: "Assign local team". Phone gets the SMS. | The officer assigns the local health centre. The villager gets an SMS: help is assigned. |
-| 1:25 to 1:45 | Network "No signal". SOS again. Then "2G". Show toast "No duplicate SOS". | With no signal at all, the SOS is saved on the phone. When signal returns, it goes first. The same request ID means the server never makes a second SOS. |
-| 1:45 to 2:10 | Feature phone: ROAD ZOJILA, then "papa ko saans nahi aa rahi, Diskit". Messages tab shows the Bedrock line. | Most villagers have a feature phone. They text ROAD ZOJILA and get the status. If they write in Hinglish, Amazon Bedrock turns it into an SOS for Diskit, in under a second. |
-| 2:10 to 2:30 | Control room: "Send to Army for evacuation". Army liaison page shows only that case. | Some cases need the Army. The liaison sees only the cases sent to them: village, emergency, contact, helipad. No GPS, no unit details, and every view is logged. |
-| 2:30 to 2:50 | How it works page, architecture diagram | It runs on AWS in Mumbai: API Gateway and Lambda, DynamoDB, Bedrock, SNS for duty officers, Amazon Location for the map, and Amplify for the web app. |
-| 2:50 to 2:58 | Home page | Chadar. Julley. You are not cut off. |
+| 0:00 to 0:09 | **India intro.** Saffron, white and green bands sweep in, the Ashoka Chakra spins in, "भारत · INDIA". The bands open onto snowy peaks: "HimSetu, हिम सेतु, Army and people, together through Ladakh's winter". | none |
+| 0:09 to 0:22 | Home page, hero and three pillars | HimSetu: a bridge over the snow for Ladakh, with the Army and the people. For villagers, for the Indian Army, and for soldiers' families. |
+| 0:22 to 0:30 | App on 4G: Stock, LPG, Nubra | On 4G, the app works like any app. |
+| 0:30 to 0:45 | Network to SMS only, SOS, Breathing, Send. Case appears on the map. | Snow brings down the data network. Press SOS: one short SMS. The control room sees it within seconds. |
+| 0:45 to 0:53 | Assign local team, then Send to Army for evacuation | The road is shut and the patient is serious. Send the case to the Army. |
+| 0:53 to 1:02 | Feature phone: ROAD ZOJILA, FLIGHT LEH | Basic phones work by SMS. Soldiers' families check flights the same way. |
+| 1:02 to 1:13 | Army desk: open cases, Acknowledge | The Army desk sees only the cases sent for rescue. No GPS, no unit details, every view logged. |
+| 1:13 to 1:24 | How it works | Runs on AWS in Mumbai. Data stays in India. Every feature works over plain SMS. |
+| 1:24 to 1:30 | Home page | HimSetu. Julley. You are not cut off. |
+| 1:30 to 1:40 | **India outro.** The tricolour rises on a pole over snowy peaks, "जय हिन्द · JAI HIND". | HimSetu, for the people of Ladakh, with the Indian Army |

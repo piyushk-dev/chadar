@@ -6,6 +6,17 @@ import Liaison from './Liaison.jsx';
 import How from './How.jsx';
 import { TIERS, clearAll } from './transport.js';
 import { Bars } from './icons.jsx';
+
+export function Chakra({ size = 40, className = '' }) {
+  const spokes = Array.from({ length: 24 }, (_, i) => i * 15);
+  return (
+    <svg className={`chakra ${className}`} width={size} height={size} viewBox="-50 -50 100 100" aria-hidden="true">
+      <circle r="46" fill="none" stroke="currentColor" strokeWidth="5" />
+      <circle r="8" fill="currentColor" />
+      {spokes.map((a) => <path key={a} d="M0 -8 L2.4 -26 L0 -43 L-2.4 -26 Z" fill="currentColor" transform={`rotate(${a})`} />)}
+    </svg>
+  );
+}
 import { api } from './api.js';
 
 const APP_PHONE = '+919800000001'; // demo villager in Hemis
@@ -19,10 +30,10 @@ function useRoute() {
 }
 
 function Top({ route }) {
-  const links = [['demo', 'Live demo'], ['control', 'Control room'], ['liaison', 'Army liaison'], ['how', 'How it works'], ['app', 'Open the app']];
+  const links = [['demo', 'Live demo'], ['control', 'Control room'], ['liaison', 'Army desk'], ['how', 'How it works'], ['app', 'Open the app']];
   return (
     <header className="top">
-      <a className="brand" href="#/"><img src="/icon.svg" alt="" />Chadar</a>
+      <a className="brand" href="#/"><img src="/icon.svg" alt="" /><span>HimSetu<small lang="hi">हिम सेतु</small></span></a>
       <nav>{links.map(([k, l]) => <a key={k} href={`#/${k}`} className={route === k ? 'on' : ''}>{l}</a>)}</nav>
     </header>
   );
@@ -41,10 +52,16 @@ function Desk() {
     <>
       <section className="hero">
         <div>
-          <h1>Winter help for Ladakh that works on any phone, on any network.</h1>
-          <p>Send an SOS, find LPG or medicine, and check roads by app, SMS or a missed call. When data drops, the app sends an SMS. With no signal, it saves the request and sends it later.</p>
+          <p className="eyebrow"><Chakra size={18} /> Winter support for Ladakh, with the Army and the people</p>
+          <h1>When snow cuts Ladakh off, the Army and the people stand together.</h1>
+          <p>HimSetu is a bridge over the snow. Villagers, soldiers' families and Army posts send an SOS, find LPG or medicine, and check passes by app, SMS or a missed call. The control room sends serious cases to the Army for rescue and evacuation. When data drops, the app sends an SMS. With no signal, it saves the request and sends it later.</p>
         </div>
-        <div className="julley" lang="bo">ཇུ་ལེ།<small>Julley. You are not cut off.</small></div>
+        <div className="julley"><Chakra size={64} className="spin" /><span lang="hi">जय हिन्द</span><small><span lang="bo">ཇུ་ལེ།</span> Julley. You are not cut off.</small></div>
+      </section>
+      <section className="pillars" aria-label="Who HimSetu supports">
+        <div className="pillar saffron"><h3>For the people of Ladakh</h3><p>SOS, LPG, kerosene, medicine and road news on any phone, even with no data, through the long winter.</p></div>
+        <div className="pillar white"><h3>With the Indian Army</h3><p>Cases that need a helicopter or a rescue team go straight to the Army desk: village, emergency, contact and nearest helipad.</p></div>
+        <div className="pillar green"><h3>For soldiers' families</h3><p>Pass, road and flight status and area alerts by SMS. No GPS, no unit or post details, ever.</p></div>
       </section>
       <section className="desk" aria-label="Live demo">
         <div className="desk-bar">
@@ -60,7 +77,7 @@ function Desk() {
         </div>
         <div className="desk-grid" key={key}>
           <div>
-            <p className="col-label"><b>Chadar app</b>, Android, Hemis</p>
+            <p className="col-label"><b>HimSetu app</b>, Android, Hemis</p>
             <div className="android"><PhoneApp tier={tier} phone={APP_PHONE} /></div>
           </div>
           <div>
@@ -94,7 +111,9 @@ export default function App() {
       {route === 'how' && <How />}
       {route === 'phone' && <div className="desk"><FeaturePhone phone={FEATURE_PHONE} /></div>}
       <footer className="foot">
-        <span>Chadar, built for AWS Winter Hacks 2026.</span>
+        <span className="jh" lang="hi">जय हिन्द</span>
+        <span>HimSetu, built for AWS Winter Hacks 2026.</span>
+        <span>Independent project. Not an official Indian Army or Government of India service.</span>
         <span>Places are real. Shops, people and phone numbers are sample data.</span>
         <a href="https://github.com/piyushk-dev/chadar">Source code</a>
       </footer>

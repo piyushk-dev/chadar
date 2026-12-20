@@ -22,8 +22,8 @@ export default function Liaison() {
 
   return (
     <main className="liaison">
-      <h1>Army liaison view</h1>
-      <p className="why">This view shows only the cases the control room sends for rescue or evacuation. It shows the village, the type of emergency and a contact number. Nothing else on the dashboard is visible here. Every time this view is opened, it is written to an audit log.</p>
+      <h1>Army desk</h1>
+      <p className="why">In deep winter the Army is often the only way to reach a cut-off village. This desk shows only the cases the control room sends for rescue or evacuation. It shows the village, the type of emergency and a contact number. Nothing else on the dashboard is visible here. Every time this view is opened, it is written to an audit log.</p>
       {cases === null && (
         <form onSubmit={(e) => { e.preventDefault(); load(); }} style={{ display: 'flex', gap: 8, margin: '16px 0' }}>
           <input value={key} onChange={(e) => setKey(e.target.value)} placeholder="Liaison key" aria-label="Liaison key" style={{ border: '1px solid var(--line)', borderRadius: 6, padding: '8px 10px' }} />

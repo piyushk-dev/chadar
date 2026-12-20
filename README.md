@@ -1,16 +1,18 @@
-# Chadar
+# HimSetu (हिम सेतु)
 
-Winter help for Ladakh that works on any phone, on any network.
+**Army and people, together through Ladakh's winter.** Jai Hind. 🇮🇳
 
-In winter, roads to Ladakh's villages close, power fails and mobile data drops. Chadar lets people send an SOS, find LPG or medicine, check roads and report outages by app, SMS or a missed call. When data drops, the app sends an SMS. With no signal, it saves the request and sends it later.
+In winter, snow closes the passes to Ladakh, power fails and mobile data drops. The soldiers posted there, their families and the local people are cut off together, and in deep winter the Indian Army is often the only way to reach a village. HimSetu connects them. People send an SOS, find LPG or medicine, check passes and report outages by app, SMS or a missed call. The district control room sends serious cases to the Army desk for rescue and evacuation. When data drops, the app sends an SMS. With no signal, it saves the request and sends it later.
 
-The name: *chadar* is the sheet of ice on the Zanskar river in deep winter. When the roads close, the frozen river is the only way in and out.
+The name: *him* is snow and *setu* is a bridge. HimSetu is the bridge over the snow between the Army and the people it serves.
+
+HimSetu is an independent hackathon project. It is not an official Indian Army or Government of India service.
 
 - Live demo: https://main.d1vvqc61y01ltr.amplifyapp.com
 - API: https://005sg5loua.execute-api.ap-south-1.amazonaws.com/health
 - Built for AWS Winter Hacks 2026 (WeMakeDevs x AWS Builder Center)
 
-![Chadar demo: Android app, feature phone and control room](docs/screenshot.png)
+![HimSetu demo: Android app, feature phone and control room](docs/screenshot.png)
 
 ## Who it is for
 
@@ -20,8 +22,8 @@ The name: *chadar* is the sheet of ice on the Zanskar river in deep winter. When
 | ASHA worker or sarpanch | Raise SOS for others, report outages | Android app, SMS when there is no data |
 | Shop or LPG agency | Post stock in seconds | SMS keyword |
 | District control room | All SOS, outages and shortages on one map | Web dashboard |
-| Army liaison officer | Only the cases sent for evacuation | Restricted view |
-| Soldiers and their families, drivers | Road, pass and flight status, area alerts | App or SMS |
+| Army desk (liaison officer) | Only the cases sent for rescue or evacuation, with the nearest helipad | Restricted view |
+| Soldiers' families, drivers | Road, pass and flight status, area alerts | App or SMS |
 
 ## What works
 
@@ -31,13 +33,13 @@ The name: *chadar* is the sheet of ice on the Zanskar river in deep winter. When
 4. **Outage reports.** `POWER DSK`, `WATER DSK`. Reports from one village merge into one incident with a household count. "Mark fixed" tells every reporter by SMS.
 5. **Area alerts.** `SUB NUBRA`. The control room sends an alert to every subscriber in an area.
 6. **Free text.** "papa ko saans nahi aa rahi, Diskit" becomes `SOS B DSK`. Amazon Bedrock (Nova 2 Lite) rewrites Hindi, Hinglish or English into a command. The keyword parser checks the result, so the model cannot start an action of its own.
-7. **Army liaison view.** Sees only forwarded cases: village, emergency type, contact, nearest helipad. Every view is written to an audit log.
+7. **Army desk.** Winter support from the Army to local people. The desk sees only forwarded cases: village, emergency type, contact, nearest helipad. Every view is written to an audit log.
 
 ## Network tiers
 
 The app picks the best tier before each send.
 
-| Phone has | Chadar does |
+| Phone has | HimSetu does |
 |---|---|
 | 4G or Wi-Fi | Normal API call |
 | 2G | Text-only mode, about 110 bytes per request |
@@ -50,7 +52,7 @@ Each request has an ID made on the phone. The server ignores repeats, so a retry
 ## Architecture
 
 ```
-Chadar app ──┐
+HimSetu app ─┐
 SMS gateway ─┼─> API Gateway (HTTP API) ─> Lambda (Node.js 22) ─┬─> DynamoDB (cases, stock, roads, TTL)
 Missed call ─┘                                                  ├─> Amazon Bedrock (Nova 2 Lite, free text)
                                                                 └─> Amazon SNS (SOS copy to duty officers)
@@ -60,7 +62,7 @@ Dashboard on AWS Amplify ─> API Gateway
 
 Everything runs in ap-south-1 (Mumbai). One Lambda handles every channel, so an SOS follows the same steps whether it came by app, SMS or missed call.
 
-| AWS service | What it does in Chadar |
+| AWS service | What it does in HimSetu |
 |---|---|
 | AWS Lambda | Parses commands, dedupes by request ID, merges cases, writes SMS replies |
 | Amazon API Gateway | HTTP API for the app, the SMS webhook and the missed-call webhook |
@@ -77,6 +79,10 @@ Everything runs in ap-south-1 (Mumbai). One Lambda handles every channel, so an 
 - No fields for unit, rank, post or regiment. Messages that mention units, convoys or movements are hidden from every feed and listed for an official.
 - Road status shows only open, closed or one-way. No convoy or timing details.
 - Only the emergency type code is stored, not health details.
+
+## Patriotic theme
+
+The site uses the tricolour: saffron and India green as accents, Ashoka Chakra navy for actions, a tricolour strip at the top and bottom of every page, and a spinning chakra with "जय हिन्द" on the home page. It does not use the State Emblem or any Army insignia.
 
 ## What is simulated in the demo
 
@@ -120,7 +126,7 @@ curl -X POST <ApiUrl>/demo/reset
 | `POST /cases/{ref}/assign`, `/forward`, `/close` | Control room actions |
 | `POST /incidents/{key}/fixed` | Close an outage and tell reporters |
 | `POST /alerts` | `{area, text}` to every subscriber |
-| `GET /liaison` | Army liaison view, needs `x-liaison-key` |
+| `GET /liaison` | Army desk view, needs `x-liaison-key` |
 
 ## Next
 
@@ -134,4 +140,4 @@ curl -X POST <ApiUrl>/demo/reset
 
 - Claude Code (Claude Opus 5.5) helped write the code, the tests and these docs.
 - Amazon Bedrock (Nova 2 Lite) runs inside the product to read free-text SMS.
-- Gemini TTS made the voiceover for the demo video.
+- Gemini TTS made the voiceover for the first demo video. The HimSetu video was recorded with Playwright, with a tricolour intro and outro and an English voiceover made with Kokoro TTS (open source, runs offline).
