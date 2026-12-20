@@ -18,7 +18,9 @@ function styleUrl() {
 }
 
 // villages: [{code,name,lat,lon}], marks: { [code]: { kind: 'sos'|'out', label } }
-export default function MapView({ villages, marks, focus }) {
+const DEFAULT_LEGEND = [['var(--maroon)', 'SOS open'], ['var(--ochre)', 'Outage', true], ['var(--ink-2)', 'Village']];
+
+export default function MapView({ villages, marks, focus, legend = DEFAULT_LEGEND }) {
   const el = useRef(null);
   const map = useRef(null);
   const markers = useRef({});
@@ -51,6 +53,10 @@ export default function MapView({ villages, marks, focus }) {
       if (d.innerHTML !== html) d.innerHTML = html;
       mk.getElement().style.zIndex = mark?.kind === 'sos' ? 3 : mark ? 2 : 1;
     }
+    // Remove markers for places no longer in the list.
+    for (const code of Object.keys(markers.current)) {
+      if (!villages.some((v) => v.code === code)) { markers.current[code].remove(); delete markers.current[code]; }
+    }
   }, [villages, marks]);
 
   useEffect(() => {
@@ -61,9 +67,7 @@ export default function MapView({ villages, marks, focus }) {
   return (
     <div className="map" ref={el}>
       <div className="maplegend">
-        <span><i style={{ background: 'var(--maroon)' }} />SOS open</span>
-        <span><i style={{ background: 'var(--ochre)', borderRadius: 2 }} />Outage</span>
-        <span><i style={{ background: 'var(--ink-2)' }} />Village</span>
+        {legend.map(([c, l, sq]) => <span key={l}><i style={{ background: c, borderRadius: sq ? 2 : '50%' }} />{l}</span>)}
       </div>
       <div className="mapnote">{MAP_KEY ? 'Map: Amazon Location Service' : 'Map: OpenStreetMap (local)'}</div>
     </div>
