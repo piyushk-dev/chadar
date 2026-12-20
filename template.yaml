@@ -1,0 +1,118 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Chadar - winter lifeline for Ladakh. API, data, alerts, maps and web hosting in ap-south-1 (Mumbai).
+
+Parameters:
+  LiaisonKey:
+    Type: String
+    NoEcho: true
+    Default: liaison-demo
+    Description: Key for the Army liaison view (demo value).
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Architectures: [arm64]
+    MemorySize: 512
+    Timeout: 25
+
+Resources:
+  Table:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: pk, AttributeType: S }
+        - { AttributeName: sk, AttributeType: S }
+      KeySchema:
+        - { AttributeName: pk, KeyType: HASH }
+        - { AttributeName: sk, KeyType: RANGE }
+      TimeToLiveSpecification: { AttributeName: ttl, Enabled: true }
+      SSESpecification: { SSEEnabled: true }
+
+  # Every SOS and area alert is also published here. Duty officers subscribe
+  # by SMS or email, so an SOS still reaches them if the dashboard is down.
+  DutyTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      DisplayName: Chadar duty officers
+
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: ['*']
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [content-type, x-liaison-key]
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/src/
+      Handler: index.handler
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref Table
+          ALERT_TOPIC_ARN: !Ref DutyTopic
+          LIAISON_KEY: !Ref LiaisonKey
+          BEDROCK_MODELS: global.amazon.nova-2-lite-v1:0,apac.amazon.nova-lite-v1:0
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref Table }
+        - SNSPublishMessagePolicy: { TopicName: !GetAtt DutyTopic.TopicName }
+        - Statement:
+            - Effect: Allow
+              Action: [bedrock:InvokeModel]
+              Resource:
+                - arn:aws:bedrock:*::foundation-model/amazon.nova-*
+                - !Sub arn:aws:bedrock:*:${AWS::AccountId}:inference-profile/*
+      Events:
+        Any:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Api
+            Path: '/{proxy+}'
+            Method: ANY
+
+  Web:
+    Type: AWS::Amplify::App
+    Properties:
+      Name: chadar
+      Platform: WEB
+      CustomRules:
+        - { Source: '/<*>', Target: /index.html, Status: '404-200' }
+
+  WebMain:
+    Type: AWS::Amplify::Branch
+    Properties:
+      AppId: !GetAtt Web.AppId
+      BranchName: main
+      Stage: PRODUCTION
+
+  # Amazon Location Service map tiles for the control room map.
+  MapKey:
+    Type: AWS::Location::APIKey
+    Properties:
+      KeyName: chadar-maps
+      Description: Map tiles for the Chadar web app
+      NoExpiry: true
+      Restrictions:
+        AllowActions: ['geo-maps:*']
+        AllowResources: [!Sub 'arn:aws:geo-maps:${AWS::Region}::provider/default']
+        AllowReferers:
+          - !Sub 'https://main.${Web.DefaultDomain}/*'
+          - 'http://localhost:*'
+          - 'http://127.0.0.1:*'
+
+Outputs:
+  ApiUrl:
+    Value: !Sub https://${Api}.execute-api.${AWS::Region}.amazonaws.com
+  WebAppId:
+    Value: !GetAtt Web.AppId
+  WebUrl:
+    Value: !Sub https://main.${Web.DefaultDomain}
+  MapKeyName:
+    Value: chadar-maps
+  DutyTopicArn:
+    Value: !Ref DutyTopic
+  TableName:
+    Value: !Ref Table
