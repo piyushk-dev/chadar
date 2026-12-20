@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "web", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--prefix", "web"], "port": 5174, "env": { "CHADAR_API": "https://005sg5loua.execute-api.ap-south-1.amazonaws.com" } }
+  ]
+}
