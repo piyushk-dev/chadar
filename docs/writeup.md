@@ -19,7 +19,7 @@ HimSetu is a winter lifeline for Ladakh that brings the Army and the people toge
 
 The app steps down by itself: 4G, then 2G text-only mode, then one SMS, then a queue on the phone. Each request has an ID made on the phone, so retries and copies by other channels never create a second SOS.
 
-Soldiers use HimSetu for road and flight status and their families use it for alerts. The Army is also a responder: the control room can forward a case to an Army liaison, who sees only that case. HimSetu collects no GPS, has no unit or rank fields, and hides messages that mention units or movements.
+Soldiers use HimSetu for road and flight status and their families use it for alerts. The Army is also a responder. When the road is shut, the control room sends the case to the Army desk. The desk gets a flight plan for each case: the nearest Army aviation base, distance, flight time, helipad, hospital and road status. The officer moves the case through accept, airborne, patient on board and handed to hospital, and each step texts the family. If weather stops flying, the family is told and the ASHA worker stays in touch. The desk sees only the cases sent to it. HimSetu collects no GPS, has no unit or rank fields, and hides messages that mention units or movements.
 
 ## Where AWS fits
 
@@ -40,7 +40,7 @@ Real SMS in India needs DLT registration and a gateway number, which we could no
 ## AI tools used
 
 - Claude Code (Claude Opus 5.5) for code, tests and docs.
-- Gemini TTS for the video voiceover.
+- Amazon Polly (generative voice Kajal) for the video voiceover. Playwright recorded the video from the live site.
 - Amazon Bedrock Nova 2 Lite inside the product.
 
 ## Links

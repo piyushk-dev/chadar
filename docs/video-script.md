@@ -1,16 +1,15 @@
-# Video script (HimSetu, 2:00)
+# Video script (HimSetu, 2:43)
 
-Recorded from the local build with Playwright (Chrome screencast). English voiceover made with Kokoro TTS (voice am_michael); the captions show the same words. No music. Intro and outro are HTML animations captured frame by frame.
+Recorded from the live site with Playwright (Chrome screencast). Voiceover by Amazon Polly, generative voice Kajal (Indian English). The captions show the same words. The intro and end cards are drawn on the page.
 
-| Time | Screen | Caption |
+| Time | Screen | Voice |
 |---|---|---|
-| 0:00 to 0:09 | **India intro.** Saffron, white and green bands sweep in, the Ashoka Chakra spins in, "भारत · INDIA". The bands open onto snowy peaks: "HimSetu, हिम सेतु, Army and people, together through Ladakh's winter". | none |
-| 0:09 to 0:22 | Home page, hero and three pillars | HimSetu: a bridge over the snow for Ladakh, with the Army and the people. For villagers, for the Indian Army, and for soldiers' families. |
-| 0:22 to 0:30 | App on 4G: Stock, LPG, Nubra | On 4G, the app works like any app. |
-| 0:30 to 0:45 | Network to SMS only, SOS, Breathing, Send. Case appears on the map. | Snow brings down the data network. Press SOS: one short SMS. The control room sees it within seconds. |
-| 0:45 to 0:53 | Assign local team, then Send to Army for evacuation | The road is shut and the patient is serious. Send the case to the Army. |
-| 0:53 to 1:02 | Feature phone: ROAD ZOJILA, FLIGHT LEH | Basic phones work by SMS. Soldiers' families check flights the same way. |
-| 1:02 to 1:13 | Army desk: open cases, Acknowledge | The Army desk sees only the cases sent for rescue. No GPS, no unit details, every view logged. |
-| 1:13 to 1:24 | How it works | Runs on AWS in Mumbai. Data stays in India. Every feature works over plain SMS. |
-| 1:24 to 1:30 | Home page | HimSetu. Julley. You are not cut off. |
-| 1:30 to 1:40 | **India outro.** The tricolour rises on a pole over snowy peaks, "जय हिन्द · JAI HIND". | HimSetu, for the people of Ladakh, with the Indian Army |
+| 0:00 to 0:25 | Title card, then home page | Every winter, snow cuts Ladakh off. Zojila closes for days, and Zanskar for months. Power fails, and many villages have only 2G, or no signal at all. When someone is seriously ill and the road is shut, often only an Army helicopter can reach them. HimSetu links the village, the district control room and the Army, on any phone, on any network. |
+| 0:25 to 0:37 | App on 4G, Stock tab | On 4G, HimSetu works like any app. Shops post their stock by SMS, so this family in Hemis can find the nearest LPG, and see how old each entry is. |
+| 0:37 to 0:55 | SMS only, SOS, Breathing, Send. Case on the map | Now the phone loses mobile data. The family presses SOS for a breathing problem. The app sends it as one short SMS, with a request ID and the time it was written. Within seconds, the control room in Leh sees it on the map. |
+| 0:55 to 1:08 | No signal, SOS queued, then 2G. "No duplicate SOS" | With no signal at all, the SOS is saved on the phone. When signal comes back, it goes first. Every request carries the same ID, so the server never creates a second SOS. |
+| 1:08 to 1:18 | Control room: Send to Army for evacuation | The patient needs a hospital, fast. The officer sends the case to the Army desk, and the family gets an SMS. |
+| 1:18 to 1:49 | Army desk: flight plans, Accept, Helicopter airborne, Patient on board | The Army desk sees only the cases sent to it. For each one, HimSetu plans the flight: the nearest Army aviation base, the flight time, the helipad and the hospital. Here, Pensi La is closed, so Padum is air only. The officer accepts the Hemis case. The helicopter takes off. The patient is on board. Every step goes to the family as an SMS. The desk never sees GPS, units or posts, and every view is logged. |
+| 1:49 to 1:57 | App Messages tab with the Army updates | Back in Hemis, the family got every update by SMS, with no mobile data. |
+| 1:57 to 2:14 | Feature phone: FLIGHT LEH, then Hinglish SOS. Messages tab shows Bedrock | Many people have a basic phone. A soldier's family texts FLIGHT LEH to check flights. Someone in Diskit writes in Hinglish that their father cannot breathe. Amazon Bedrock reads it in under a second, and turns it into an SOS for Diskit. |
+| 2:14 to 2:43 | How it works, architecture. End card | HimSetu runs on AWS in Mumbai, so data stays in India. API Gateway and one Lambda function handle the app, SMS and missed calls. DynamoDB stores cases and stock. Bedrock reads free text. SNS copies every SOS to duty officers. Amazon Location draws the map, and Amplify hosts the app. HimSetu. Julley. You are not cut off. |

@@ -14,6 +14,8 @@ HimSetu is an independent hackathon project. It is not an official Indian Army o
 
 ![HimSetu demo: Android app, feature phone and control room](docs/screenshot.png)
 
+![Army desk: flight plan and evacuation steps](docs/army-desk.png)
+
 ## Who it is for
 
 | Person | Needs | Uses |
@@ -22,7 +24,7 @@ HimSetu is an independent hackathon project. It is not an official Indian Army o
 | ASHA worker or sarpanch | Raise SOS for others, report outages | Android app, SMS when there is no data |
 | Shop or LPG agency | Post stock in seconds | SMS keyword |
 | District control room | All SOS, outages and shortages on one map | Web dashboard |
-| Army desk (liaison officer) | Only the cases sent for rescue or evacuation, with the nearest helipad | Restricted view |
+| Army desk | Only the cases sent for rescue or evacuation, with a flight plan | Restricted view |
 | Soldiers' families, drivers | Road, pass and flight status, area alerts | App or SMS |
 
 ## What works
@@ -33,7 +35,7 @@ HimSetu is an independent hackathon project. It is not an official Indian Army o
 4. **Outage reports.** `POWER DSK`, `WATER DSK`. Reports from one village merge into one incident with a household count. "Mark fixed" tells every reporter by SMS.
 5. **Area alerts.** `SUB NUBRA`. The control room sends an alert to every subscriber in an area.
 6. **Free text.** "papa ko saans nahi aa rahi, Diskit" becomes `SOS B DSK`. Amazon Bedrock (Nova 2 Lite) rewrites Hindi, Hinglish or English into a command. The keyword parser checks the result, so the model cannot start an action of its own.
-7. **Army desk.** Winter support from the Army to local people. The desk sees only forwarded cases: village, emergency type, contact, nearest helipad. Every view is written to an audit log.
+7. **Army desk.** When the road is shut, the control room sends the case to the Army desk. For each case the desk gets a flight plan: the nearest Army aviation base (Leh, Thoise or Kargil), distance, rough flight time, helipad, hospital, and whether the road is closed. The officer moves the case through four steps: accept, helicopter airborne, patient on board, handed to hospital. Each step sends the family an SMS. "Cannot fly: weather" tells the family the Army will try again at first light. The desk sees only forwarded cases, never GPS, units or posts, and every view and action is written to an audit log.
 
 ## Network tiers
 
@@ -126,7 +128,8 @@ curl -X POST <ApiUrl>/demo/reset
 | `POST /cases/{ref}/assign`, `/forward`, `/close` | Control room actions |
 | `POST /incidents/{key}/fixed` | Close an outage and tell reporters |
 | `POST /alerts` | `{area, text}` to every subscriber |
-| `GET /liaison` | Army desk view, needs `x-liaison-key` |
+| `GET /liaison` | Army desk view with flight plans, needs `x-liaison-key` |
+| `POST /liaison/{ref}/{accept\|airborne\|picked\|handed\|weather}` | Army desk steps. Each one texts the family |
 
 ## Next
 
@@ -140,4 +143,4 @@ curl -X POST <ApiUrl>/demo/reset
 
 - Claude Code (Claude Opus 5.5) helped write the code, the tests and these docs.
 - Amazon Bedrock (Nova 2 Lite) runs inside the product to read free-text SMS.
-- Gemini TTS made the voiceover for the first demo video. The HimSetu video was recorded with Playwright, with a tricolour intro and outro and an English voiceover made with Kokoro TTS (open source, runs offline).
+- The demo video was recorded from the live site with Playwright. Amazon Polly (generative voice Kajal, Indian English) made the voiceover.
