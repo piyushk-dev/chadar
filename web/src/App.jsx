@@ -52,15 +52,14 @@ function Desk() {
     <>
       <section className="hero">
         <div>
-          <p className="eyebrow"><Chakra size={18} /> Winter support for Ladakh, with the Army and the people</p>
-          <h1>When snow cuts Ladakh off, the Army and the people stand together.</h1>
-          <p>HimSetu is a bridge over the snow. Villagers, soldiers' families and Army posts send an SOS, find LPG or medicine, and check passes by app, SMS or a missed call. The control room sends serious cases to the Army for rescue and evacuation. When data drops, the app sends an SMS. With no signal, it saves the request and sends it later.</p>
+          <h1>Winter help for Ladakh on any phone. When the road is shut, the Army flies the patient out.</h1>
+          <p>Villagers and soldiers' families send an SOS, find LPG or medicine, and check passes by app, SMS or a missed call. The control room sends serious cases to the Army desk, which gets a flight plan and texts the family at every step. When data drops, the app sends an SMS. With no signal, it saves the request and sends it later.</p>
         </div>
-        <div className="julley"><Chakra size={64} className="spin" /><span lang="hi">जय हिन्द</span><small><span lang="bo">ཇུ་ལེ།</span> Julley. You are not cut off.</small></div>
+        <div className="julley"><Chakra size={56} /><span lang="hi">जय हिन्द</span><small><span lang="bo">ཇུ་ལེ།</span> Julley. You are not cut off.</small></div>
       </section>
       <section className="pillars" aria-label="Who HimSetu supports">
         <div className="pillar saffron"><h3>For the people of Ladakh</h3><p>SOS, LPG, kerosene, medicine and road news on any phone, even with no data, through the long winter.</p></div>
-        <div className="pillar white"><h3>With the Indian Army</h3><p>Cases that need a helicopter or a rescue team go straight to the Army desk: village, emergency, contact and nearest helipad.</p></div>
+        <div className="pillar white"><h3>With the Indian Army</h3><p>Cases that need a helicopter go to the Army desk with the nearest base, flight time, helipad and hospital. Each step texts the family.</p></div>
         <div className="pillar green"><h3>For soldiers' families</h3><p>Pass, road and flight status and area alerts by SMS. No GPS, no unit or post details, ever.</p></div>
       </section>
       <section className="desk" aria-label="Live demo">
