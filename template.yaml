@@ -93,7 +93,7 @@ Resources:
     Type: AWS::Location::APIKey
     Properties:
       KeyName: chadar-maps
-      Description: Map tiles for the HimSetu web app
+      Description: Map tiles for the Chadar web app
       NoExpiry: true
       Restrictions:
         AllowActions: ['geo-maps:*']
