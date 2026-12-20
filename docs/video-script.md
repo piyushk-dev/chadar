@@ -1,6 +1,6 @@
 # Video script (under 3 minutes)
 
-Record the live site at 1500 x 940 or larger. Click "Reset demo data" before you start.
+The published video (2:25) was recorded from the live site with Playwright and narrated with Gemini TTS. The table below is the plan it follows.
 
 | Time | Screen | Voice |
 |---|---|---|

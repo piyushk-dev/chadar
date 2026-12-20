@@ -134,3 +134,4 @@ curl -X POST <ApiUrl>/demo/reset
 
 - Claude Code (Claude Opus 5.5) helped write the code, the tests and these docs.
 - Amazon Bedrock (Nova 2 Lite) runs inside the product to read free-text SMS.
+- Gemini TTS made the voiceover for the demo video.

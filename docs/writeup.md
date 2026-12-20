@@ -40,6 +40,7 @@ Real SMS in India needs DLT registration and a gateway number, which we could no
 ## AI tools used
 
 - Claude Code (Claude Opus 5.5) for code, tests and docs.
+- Gemini TTS for the video voiceover.
 - Amazon Bedrock Nova 2 Lite inside the product.
 
 ## Links

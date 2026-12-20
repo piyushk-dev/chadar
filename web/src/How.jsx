@@ -41,7 +41,8 @@ export default function How() {
         <A d="M720 176 L790 228" />
         <A d="M385 300 L385 186" />
         <A d="M470 328 L790 328" />
-        <text x={540} y={250} fontSize="12.5" fill="#4a5a6a">All in ap-south-1 (Mumbai). Data stays in India.</text>
+        <text x={540} y={232} fontSize="12.5" fill="#4a5a6a">All in ap-south-1 (Mumbai).</text>
+        <text x={540} y={249} fontSize="12.5" fill="#4a5a6a">Data stays in India.</text>
       </svg>
 
       <h2>Network tiers</h2>
